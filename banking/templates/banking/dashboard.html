@@ -1,0 +1,73 @@
+{% extends "banking/base.html" %}
+{% block title %}Dashboard | Banking{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h2 style="margin-top: 0;">Dashboard</h2>
+    <p style="color: var(--muted); margin-top: 6px;">
+      {# role_names is optional; base template shows groups #}
+      Manage accounts, make deposits/withdrawals, and transfer money.
+    </p>
+
+    <div class="grid-3" style="margin-top:14px;">
+      <div class="stat">
+        <div class="label">Total Balance</div>
+        <div class="value">{{ total_balance }}</div>
+        <div class="hint">Across visible accounts.</div>
+      </div>
+      <div class="stat">
+        <div class="label">Accounts</div>
+        <div class="value">{{ accounts|length }}</div>
+        <div class="hint">Customer or staff view.</div>
+      </div>
+      <div class="stat">
+        <div class="label">Availability</div>
+        <div class="value">Live</div>
+        <div class="hint">MySQL-backed transactions.</div>
+      </div>
+    </div>
+
+    <div style="display:flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+      <form method="post" action="{% url 'account_create' %}" style="margin:0;">
+        {% csrf_token %}
+        <button class="btn btn-primary" type="submit">Create New Account</button>
+      </form>
+      <a class="btn btn-primary" href="{% url 'deposit' %}">Deposit</a>
+      <a class="btn btn-primary" href="{% url 'withdraw' %}">Withdraw</a>
+      <a class="btn btn-primary" href="{% url 'transfer' %}">Transfer</a>
+    </div>
+  </div>
+
+  {% if accounts|length == 0 %}
+    <div class="card">
+      <p style="margin:0;">No accounts yet. Click <strong>Create New Account</strong> to start.</p>
+    </div>
+  {% else %}
+    <div class="card">
+      <h3 style="margin-top: 0;">Accounts</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Account Number</th>
+            <th>Balance</th>
+            <th>Created</th>
+            <th>Statement</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for acc in accounts %}
+            <tr>
+              <td>{{ acc.account_number }}</td>
+              <td>{{ acc.balance }}</td>
+              <td>{{ acc.created_at }}</td>
+              <td>
+                <a class="btn" href="{% url 'account_transactions' acc.id %}">View</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+{% endblock %}
+

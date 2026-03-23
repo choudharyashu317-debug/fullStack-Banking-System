@@ -1,0 +1,59 @@
+{% extends "banking/base.html" %}
+{% block title %}Transactions | Banking{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h2 style="margin-top: 0;">Statement</h2>
+    <p style="color: var(--muted); margin-top: 6px;">
+      Account: <strong>{{ account.account_number }}</strong>
+    </p>
+
+    <form method="get" style="margin-top: 10px;">
+      <label>
+        Filter by type
+        <select name="tx_type">
+          <option value="" {% if tx_type == '' %}selected{% endif %}>All</option>
+          <option value="DEPOSIT" {% if tx_type == 'DEPOSIT' %}selected{% endif %}>Deposit</option>
+          <option value="WITHDRAW" {% if tx_type == 'WITHDRAW' %}selected{% endif %}>Withdraw</option>
+          <option value="TRANSFER" {% if tx_type == 'TRANSFER' %}selected{% endif %}>Transfer</option>
+        </select>
+      </label>
+      <button class="btn btn-primary" type="submit">Apply</button>
+      <a class="btn" href="{% url 'account_transactions' account.id %}">Reset</a>
+    </form>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Memo</th>
+        <th>When</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for tx in transactions %}
+        <tr>
+          <td>{{ tx.tx_type }}</td>
+          <td>{{ tx.amount }}</td>
+          <td>{% if tx.from_account %}{{ tx.from_account.account_number }}{% endif %}</td>
+          <td>{% if tx.to_account %}{{ tx.to_account.account_number }}{% endif %}</td>
+          <td>{{ tx.memo }}</td>
+          <td>{{ tx.created_at }}</td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="6">No transactions yet.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="card" style="display:flex; gap: 10px; align-items:center; justify-content: flex-start;">
+    <a class="btn" href="{% url 'dashboard' %}">Back to dashboard</a>
+  </div>
+{% endblock %}
+

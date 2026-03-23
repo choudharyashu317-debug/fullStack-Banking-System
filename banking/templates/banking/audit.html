@@ -1,0 +1,81 @@
+{% extends "banking/base.html" %}
+{% block title %}Audit | Banking{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h2 style="margin-top:0;">Audit / All Transactions</h2>
+    <p style="color:var(--muted); margin:6px 0 14px 0; font-weight:700;">
+      Enterprise view for teller/admin roles.
+    </p>
+
+    <div class="grid-3">
+      <div class="stat">
+        <div class="label">Deposits</div>
+        <div class="value">{{ totals.deposit_total|default:"0" }}</div>
+        <div class="hint">Sum of all deposit amounts.</div>
+      </div>
+      <div class="stat">
+        <div class="label">Withdrawals</div>
+        <div class="value">{{ totals.withdraw_total|default:"0" }}</div>
+        <div class="hint">Sum of all withdrawal amounts.</div>
+      </div>
+      <div class="stat">
+        <div class="label">Transfers</div>
+        <div class="value">{{ totals.transfer_total|default:"0" }}</div>
+        <div class="hint">Sum of all transfer amounts.</div>
+      </div>
+    </div>
+
+    <form method="get" style="margin-top:14px;">
+      <div class="grid-3">
+        <label>
+          Type
+          <select name="tx_type">
+            <option value="" {% if tx_type == '' %}selected{% endif %}>All</option>
+            <option value="DEPOSIT" {% if tx_type == 'DEPOSIT' %}selected{% endif %}>Deposit</option>
+            <option value="WITHDRAW" {% if tx_type == 'WITHDRAW' %}selected{% endif %}>Withdraw</option>
+            <option value="TRANSFER" {% if tx_type == 'TRANSFER' %}selected{% endif %}>Transfer</option>
+          </select>
+        </label>
+        <label>
+          Memo contains
+          <input type="text" name="memo" value="{{ memo }}" placeholder="e.g. demo deposit" />
+        </label>
+        <div style="display:flex; align-items:flex-end; gap:10px;">
+          <button class="btn btn-primary" type="submit">Apply</button>
+          <a class="btn" href="{% url 'audit' %}">Reset</a>
+        </div>
+      </div>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Amount</th>
+          <th>From Account</th>
+          <th>To Account</th>
+          <th>Memo</th>
+          <th>When</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for tx in transactions %}
+          <tr>
+            <td>{{ tx.tx_type }}</td>
+            <td>{{ tx.amount }}</td>
+            <td>{% if tx.from_account %}{{ tx.from_account.account_number }}{% else %}—{% endif %}</td>
+            <td>{% if tx.to_account %}{{ tx.to_account.account_number }}{% else %}—{% endif %}</td>
+            <td>{{ tx.memo }}</td>
+            <td>{{ tx.created_at }}</td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="6">No transactions found.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+

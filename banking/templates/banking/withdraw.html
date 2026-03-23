@@ -1,0 +1,16 @@
+{% extends "banking/base.html" %}
+{% block title %}Withdraw | Banking{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h2 style="margin-top: 0;">Withdraw Funds</h2>
+    <p style="color: var(--muted); margin-top: 6px;">Withdraw amount from an account (balance must be sufficient).</p>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary" type="submit">Withdraw</button>
+    </form>
+  </div>
+{% endblock %}
+

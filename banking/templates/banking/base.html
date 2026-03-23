@@ -1,0 +1,66 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Banking{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'banking/styles.css' %}" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">
+          <img src="{% static 'banking/logo.svg' %}" alt="Banking" />
+          <div class="title">
+            <span>Banking System</span>
+            <span>Secure customer operations</span>
+          </div>
+        </div>
+        <div>
+          {% if user.is_authenticated %}
+            <small class="muted">
+              Role:
+              {% for g in user.groups.all %}
+                {{ g.name }}{% if not forloop.last %}, {% endif %}
+              {% empty %}
+                customer
+              {% endfor %}
+            </small>
+          {% endif %}
+        </div>
+      </header>
+
+      <nav>
+        <a href="{% url 'home' %}">Home</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'dashboard' %}">Dashboard</a>
+          {% if has_staff_role %}
+            <a href="{% url 'audit' %}">Audit</a>
+          {% endif %}
+          <a href="{% url 'deposit' %}">Deposit</a>
+          <a href="{% url 'withdraw' %}">Withdraw</a>
+          <a href="{% url 'transfer' %}">Transfer</a>
+          <form method="post" action="{% url 'logout' %}" style="margin: 0;">
+            {% csrf_token %}
+            <button class="btn btn-danger" type="submit">Logout</button>
+          </form>
+        {% else %}
+          <a href="{% url 'login' %}">Login</a>
+          <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+      </nav>
+
+      <div class="messages">
+        {% if messages %}
+          {% for message in messages %}
+            <p class="{{ message.tags }}">{{ message }}</p>
+          {% endfor %}
+        {% endif %}
+      </div>
+
+      {% block content %}{% endblock %}
+    </div>
+  </body>
+</html>
+

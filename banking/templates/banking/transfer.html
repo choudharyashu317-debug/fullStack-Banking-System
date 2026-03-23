@@ -1,0 +1,18 @@
+{% extends "banking/base.html" %}
+{% block title %}Transfer | Banking{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h2 style="margin-top: 0;">Transfer Funds</h2>
+    <p style="color: var(--muted); margin-top: 6px;">
+      Move money between accounts using the target account number.
+    </p>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary" type="submit">Transfer</button>
+    </form>
+  </div>
+{% endblock %}
+

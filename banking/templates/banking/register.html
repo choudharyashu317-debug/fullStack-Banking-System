@@ -1,0 +1,18 @@
+{% extends "banking/base.html" %}
+{% block title %}Register | Banking{% endblock %}
+
+{% block content %}
+  <div class="card" style="max-width:540px; margin-top:16px;">
+    <h2 style="margin-top:0;">Create your customer account</h2>
+    <p style="color:var(--muted); margin:6px 0 14px 0; font-weight:700;">
+      Registration creates a login. After that, create your bank account from the dashboard.
+    </p>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary" type="submit">Create customer</button>
+    </form>
+  </div>
+{% endblock %}
+

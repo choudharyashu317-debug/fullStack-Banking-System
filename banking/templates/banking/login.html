@@ -1,0 +1,17 @@
+{% extends "banking/base.html" %}
+{% block title %}Login | Banking{% endblock %}
+
+{% block content %}
+  <div class="card" style="max-width:520px; margin-top:16px;">
+    <h2 style="margin-top:0;">Sign in</h2>
+    <p style="color:var(--muted); margin:6px 0 14px 0; font-weight:700;">
+      Use your username and password to access your accounts.
+    </p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary" type="submit">Login</button>
+    </form>
+  </div>
+{% endblock %}
+

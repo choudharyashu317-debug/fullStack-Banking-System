@@ -1,0 +1,37 @@
+{% extends "banking/base.html" %}
+{% block title %}Home | Banking{% endblock %}
+
+{% block content %}
+  <div class="hero">
+    <h1>Banking operations, built for clarity.</h1>
+    <p>
+      Secure login, account creation, deposits, withdrawals, and transfers with an audit-ready transaction ledger.
+      Designed to feel like a production banking portal.
+    </p>
+    <div class="cta-row">
+      <a class="cta primary" href="{% url 'register' %}">Create account</a>
+      <a class="cta" href="{% url 'login' %}">Sign in</a>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px;">
+    <div style="display:flex; gap:14px; flex-wrap:wrap;">
+      <div style="flex:1; min-width:240px;" class="stat">
+        <div class="label">Accounts</div>
+        <div class="value">One ledger</div>
+        <div class="hint">Create and manage multiple accounts per customer.</div>
+      </div>
+      <div style="flex:1; min-width:240px;" class="stat">
+        <div class="label">Transactions</div>
+        <div class="value">Audit trail</div>
+        <div class="hint">Deposits, withdrawals, and transfers are recorded automatically.</div>
+      </div>
+      <div style="flex:1; min-width:240px;" class="stat">
+        <div class="label">Enterprise access</div>
+        <div class="value">Roles</div>
+        <div class="hint">Demo roles: customer, teller, admin (seedable).</div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
